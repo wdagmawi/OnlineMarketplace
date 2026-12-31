@@ -1,180 +1,309 @@
 
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Account | Online Marketplace</title>
+    <title>Create Account | MarketHub</title>
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
         }
 
         body {
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            background: #f4f6fb;
+        }
+
+        .left-panel {
+            width: 42%;
+            min-height: 100vh;
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+            background: linear-gradient(145deg, #111c35, #1e40af);
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .hero {
+            max-width: 450px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .left-footer {
+            color: #bfdbfe;
+            font-size: 13px;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
             align-items: center;
-            background: #f1f5f9;
-            padding: 20px;
+            justify-content: center;
+            padding: 35px 25px;
         }
 
         .container {
-            background: white;
             width: 100%;
-            max-width: 450px;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            max-width: 470px;
         }
 
-        h1 {
-            text-align: center;
-            color: #1e293b;
-            margin-bottom: 10px;
+        .mobile-brand {
+            display: none;
+            color: #111c35;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .mobile-brand span {
+            color: #2563eb;
+        }
+
+        .heading {
+            margin-bottom: 27px;
+        }
+
+        .heading h2 {
+            color: #172033;
+            font-size: 30px;
+            margin-bottom: 8px;
         }
 
         .subtitle {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 25px;
+            color: #788398;
+            font-size: 15px;
+        }
+
+        .error, .success {
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
         }
 
         label {
             display: block;
-            margin-bottom: 7px;
-            color: #334155;
-            font-weight: bold;
+            margin-bottom: 8px;
+            color: #344054;
+            font-size: 14px;
+            font-weight: 600;
         }
 
         input, select {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 18px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 15px;
+            padding: 13px 14px;
+            border: 1px solid #dce1eb;
+            border-radius: 9px;
+            font-size: 14px;
+            background: white;
+            color: #172033;
+            transition: 0.2s;
         }
 
         input:focus, select:focus {
             outline: none;
             border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
         }
 
         button {
             width: 100%;
-            padding: 13px;
+            padding: 14px;
             background: #2563eb;
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 9px;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
+            transition: 0.2s;
+            margin-top: 5px;
         }
 
         button:hover {
             background: #1d4ed8;
-        }
-
-        .error {
-            background: #fee2e2;
-            color: #b91c1c;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 18px;
-        }
-
-        .success {
-            background: #dcfce7;
-            color: #166534;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 18px;
+            transform: translateY(-1px);
         }
 
         .login {
             text-align: center;
-            margin-top: 20px;
-            color: #64748b;
+            margin-top: 23px;
+            color: #788398;
+            font-size: 14px;
         }
 
         .login a {
             color: #2563eb;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 700;
+        }
+
+        .login a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 850px) {
+            .left-panel {
+                display: none;
+            }
+
+            .right-panel {
+                min-height: 100vh;
+                padding: 25px;
+            }
+
+            .mobile-brand {
+                display: block;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+    <section class="left-panel">
+        <div class="brand">Market<span>Hub</span></div>
 
-    <h1>Create Account</h1>
-    <p class="subtitle">Join our Online Marketplace</p>
-
-    <% if (request.getAttribute("error") != null) { %>
-        <div class="error">
-            <%= request.getAttribute("error") %>
+        <div class="hero">
+            <h1>Join a marketplace built for everyone.</h1>
+            <p>
+                Create your account, discover amazing products,
+                or start selling to customers through MarketHub.
+            </p>
         </div>
-    <% } %>
 
-    <% if (request.getAttribute("success") != null) { %>
-        <div class="success">
-            <%= request.getAttribute("success") %>
+        <div class="left-footer">
+            © 2026 MarketHub. All rights reserved.
         </div>
-    <% } %>
+    </section>
 
-    <form action="${pageContext.request.contextPath}/register"
-          method="post">
+    <main class="right-panel">
+        <div class="container">
 
-        <label>Full Name</label>
-        <input type="text"
-               name="fullName"
-               placeholder="Enter your full name"
-               required>
+            <div class="mobile-brand">Market<span>Hub</span></div>
 
-        <label>Email Address</label>
-        <input type="email"
-               name="email"
-               placeholder="Enter your email"
-               required>
+            <div class="heading">
+                <h2>Create your account</h2>
+                <p class="subtitle">Fill in your details to get started.</p>
+            </div>
 
-        <label>Phone Number</label>
-        <input type="tel"
-               name="phone"
-               placeholder="Enter your phone number">
+            <% if (request.getAttribute("error") != null) { %>
+                <div class="error">
+                    <%= request.getAttribute("error") %>
+                </div>
+            <% } %>
 
-        <label>Password</label>
-        <input type="password"
-               name="password"
-               placeholder="At least 8 characters"
-               minlength="8"
-               required>
+            <% if (request.getAttribute("success") != null) { %>
+                <div class="success">
+                    <%= request.getAttribute("success") %>
+                </div>
+            <% } %>
 
-        <label>Register As</label>
-        <select name="role" required>
-            <option value="">Select your role</option>
-            <option value="CUSTOMER">Customer</option>
-            <option value="SELLER">Seller</option>
-        </select>
+            <form action="${pageContext.request.contextPath}/register"
+                  method="post">
 
-        <button type="submit">Create Account</button>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text"
+                           id="fullName"
+                           name="fullName"
+                           placeholder="Enter your full name"
+                           required>
+                </div>
 
-    </form>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="you@example.com"
+                           required>
+                </div>
 
-    <div class="login">
-        Already have an account?
-        <a href="${pageContext.request.contextPath}/login">Login</a>
-    </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Enter your phone number">
+                </div>
 
-</div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="At least 8 characters"
+                           minlength="8"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Register As</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select your role</option>
+                        <option value="CUSTOMER">Customer</option>
+                        <option value="SELLER">Seller</option>
+                    </select>
+                </div>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <div class="login">
+                Already have an account?
+                <a href="${pageContext.request.contextPath}/login">Sign In</a>
+            </div>
+
+        </div>
+    </main>
 
 </body>
 </html>
